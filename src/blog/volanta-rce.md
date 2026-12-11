@@ -1,6 +1,6 @@
 ---
 title: "Damn, Volanta had a Remote Code Execution vulnerability"
-pubDate: 2025-08-02
+pubDate: 2026-12-11
 description: "And this, kids, is why Electron security isn't as simple as it seems and why we moved to HTTPS long ago"
 author: "StarNumber"
 tags: ["reverse engineering", "flight simulation"]
