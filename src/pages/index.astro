@@ -52,7 +52,7 @@ const getPostPrefix = (tags: string[]) =>
                       {formatDate(post.data.pubDate)}
                     </time>
                     <a
-                      href={`/blog/posts/${post.id}`}
+                      href={`/posts/${post.id}`}
                       class="text-base leading-tight text-white underline decoration-1 underline-offset-4 transition-colors hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 sm:text-lg"
                     >
                       {getPostPrefix(post.data.tags)}
