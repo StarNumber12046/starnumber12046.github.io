@@ -13,7 +13,6 @@ type Frontmatter = {
 const { frontmatter }: { frontmatter: Frontmatter } = Astro.props;
 const siteUrl = Astro.site ?? new URL("https://starnumber.vercel.app/");
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-const socialImage = new URL("/android-chrome-512x512.png", siteUrl);
 ---
 
 <!doctype html>
@@ -35,18 +34,15 @@ const socialImage = new URL("/android-chrome-512x512.png", siteUrl);
     <meta property="og:title" content={frontmatter.title} />
     <meta property="og:description" content={frontmatter.description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content="StarNumber's Blog" />
     <meta
       property="article:published_time"
       content={frontmatter.pubDate.toISOString()}
     />
     <meta property="article:author" content={frontmatter.author} />
     {frontmatter.tags.map((tag) => <meta property="article:tag" content={tag} />)}
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={frontmatter.title} />
     <meta name="twitter:description" content={frontmatter.description} />
-    <meta name="twitter:image" content={socialImage} />
   </head>
   <body class="dark:bg-black">
     <div
