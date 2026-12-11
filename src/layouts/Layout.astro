@@ -1,5 +1,4 @@
 ---
-import { Navigation } from "../../src/components/Navigation";
 import "../../styles/globals.css";
 import Analytics from '@vercel/analytics/astro';
 ---
@@ -15,25 +14,9 @@ import Analytics from '@vercel/analytics/astro';
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <Analytics />
-    <script
-      defer
-      data-domain="starnumber.lol"
-      data-api="/plausible/api/event"
-      src="/plausible/js/script.js"></script>
-    <script>
-      //@ts-ignore
-      window.plausible = //@ts-ignore
-        window.plausible ||
-        function () {
-          //@ts-ignore
-          (window.plausible.q = window.plausible.q || []).push(arguments);
-        };
-    </script>
-
-    <title>StarNumber's Portfolio</title>
+    <title>StarNumber's Blog</title>
   </head>
   <body class="dark:bg-black">
-    <Navigation />
     <slot />
   </body>
 </html>

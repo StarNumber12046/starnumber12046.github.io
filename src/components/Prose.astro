@@ -1,6 +1,16 @@
 <div
   class="prose dark:prose-invert
-  prose-h1:font-bold prose-h1:text-3xl prose-h2:text-2xl prose-p:text-justify prose-img:rounded-xl w-full"
+  prose-h1:font-bold prose-h1:text-3xl prose-h1:mt-6 prose-h1:mb-2
+  prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-2
+  prose-h3:mt-6 prose-h3:mb-2
+  [&>:first-child]:mt-0
+  prose-p:text-justify prose-p:my-3
+  prose-img:rounded-xl prose-img:my-4
+  prose-ul:my-3 prose-ol:my-3 prose-li:my-1
+  prose-blockquote:my-4 prose-pre:my-4 prose-hr:my-8
+  [&_blockquote_p:first-of-type::before]:content-none
+  [&_blockquote_p:last-of-type::after]:content-none
+  w-full max-w-4xl"
 >
   <slot />
 </div>

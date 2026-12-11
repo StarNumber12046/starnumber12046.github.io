@@ -1,100 +1,69 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Hero from "../components/Hero.astro";
-import InterestCard from "../components/InterestCard.astro";
-import SkillCard from "../components/SkillCard.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import Logo from "../assets/logo.png";
+import { getCollection } from "astro:content";
 
-import AviationCover from "@/assets/aviation-cover.jpg";
-import DevelopmentCover from "@/assets/development-cover.jpg";
-import GamesCover from "@/assets/games-cover.jpg";
-import Logo from "@/assets/logo.png";
-import CrystalMarble from "@/assets/CrystalMarble.png";
+const allPosts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+const postsByYear = allPosts.reduce(
+  (years, post) => {
+    const year = post.data.pubDate.getFullYear();
+    (years[year] ??= []).push(post);
+    return years;
+  },
+  {} as Record<number, typeof allPosts>
+);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "2-digit",
+  }).format(date);
+
+const getPostPrefix = (tags: string[]) =>
+  tags.some((tag) => tag.toLowerCase() === "video") ? "[Video] " : "";
 ---
 
 <Layout>
-  <main class="flex flex-col items-center justify-center gap-4 w-screen">
-    <Hero />
-
-    <h1 class="text-4xl dark:text-white font-semibold">My Interests</h1>
-    <InterestCard
-      title="Aviation"
-      description="I love all things in aviation: planes (civilian, military, private, you name it!), helicopters, airports and more! I also spend way too much time playing flight simulator, watching YouTube videos and reading stuff about them."
-      image={AviationCover}
-      imageAlt="Cover image for aviation"
-    />
-    <InterestCard
-      title="Development"
-      description="I like web (both front-end and back-end), mobile, desktop and mod development. I know TypeScript (we don't talk about JS here), C#, Python and I'm learning C++."
-      image={DevelopmentCover}
-      imageAlt="Cover image for development"
-    />
-    <InterestCard
-      title="Games"
-      description="I love gaming. I'm a big fan of Marble it Up! Ultra and Classic (I'm the developer of CrystalMarble: the marble it up! Mod loader), but also Minecraft (Java, btw), MS Flight Simulator and Leaf Blower Revolution (real AAA game lol)"
-      image={GamesCover}
-      imageAlt="Cover image for games"
-    />
-
-    <h1 class="text-4xl dark:text-white font-semibold" id="skills">
-      My Skills
-    </h1>
-    <div class="flex flex-row justify-center flex-wrap gap-4 m-4">
-      <SkillCard
-        skill="Python"
-        proficiency="Almost expert"
-        width="90%"
-        color="yellow"
-      />
-      <SkillCard
-        skill="TypeScript"
-        proficiency="Proficient"
-        width="80%"
-        color="blue"
-      />
-      <SkillCard
-        skill="React"
-        proficiency="Intermediate"
-        width="60%"
-        color="sky"
-      />
-      <SkillCard
-        skill="C#"
-        proficiency="Intermediate"
-        width="75%"
-        color="green"
-      />
-      <SkillCard skill="Astro" proficiency="Beginner" width="35%" color="red" />
-      <SkillCard
-        skill="React Native (Expo)"
-        proficiency="Intermediate"
-        width="50%"
-        color="red"
-      />
-      <SkillCard
-        skill="WinUi 3 / WPF"
-        proficiency="Intermediate"
-        width="55%"
-        color="cyan"
-      />
-    </div>
-
-    <h1 class="text-4xl dark:text-white font-semibold">My Projects</h1>
-    <div class="flex flex-row justify-center flex-wrap gap-4 m-4">
-      <ProjectCard
-        image={Logo}
-        imageAlt="Portfolio Logo"
-        title="Portfolio"
-        description="My personal website, built with Astro."
-        link="https://github.com/StarNumber/starnumber12046.github.io"
-      />
-      <ProjectCard
-        image={CrystalMarble}
-        imageAlt="CrystalMarble Logo"
-        title="CrystalMarble"
-        description="The Marble it Up! modding toolkit..."
-        link="https://github.com/CrystalMarble"
-      />
+  <main class="flex w-screen flex-col items-center gap-1 justify-center py-20">
+    <img {...Logo} alt="Logo" class="h-32 w-32 rounded-full bg-neutral-200" />
+    <h1 class="dark:text-white text-center text-4xl font-bold">StarNumber's blog</h1>
+    <p class="dark:text-neutral-600 text-center text-lg">
+      idk why you're here but enjoy these articles ig
+    </p>
+    <div class="my-4 w-full max-w-3xl px-6 dark:text-white">
+      {
+        Object.entries(postsByYear)
+          .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
+          .map(([year, posts]) => (
+            <section class="mb-9" aria-labelledby={`year-${year}`}>
+              <h2 id={`year-${year}`} class="mb-5 text-4xl font-extrabold tracking-tight">
+                {year}
+              </h2>
+              <ul class="m-0 list-none p-0">
+                {posts.map((post) => (
+                  <li class="grid min-h-[54px] grid-cols-[82px_minmax(0,1fr)] items-baseline sm:min-h-[57px] sm:grid-cols-[122px_minmax(0,1fr)]">
+                    <time
+                      class="text-base leading-tight sm:text-lg"
+                      datetime={post.data.pubDate.toISOString()}
+                    >
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                    <a
+                      href={`/blog/posts/${post.id}`}
+                      class="text-base leading-tight text-white underline decoration-1 underline-offset-4 transition-colors hover:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 sm:text-lg"
+                    >
+                      {getPostPrefix(post.data.tags)}
+                      {post.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+      }
     </div>
   </main>
 </Layout>

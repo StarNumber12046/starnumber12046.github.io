@@ -3,9 +3,6 @@ title: "Reverse engineering the Volanta API"
 pubDate: 2025-08-02
 description: "I finally decided to reverse engineer the API for the Volanta flight simulator tracker."
 author: "StarNumber"
-image:
-  url: "https://8ek6ccfrg2.ufs.sh/f/EO7fVpuYmAScYqmSf1sedOFNv53A4rncQox1Sqk0W2EyuXYV"
-  alt: "A dark background with a red-purple glow"
 tags: ["reverse engineering", "flight simulation"]
 ---
 
@@ -23,7 +20,7 @@ While on vacation, I had the random thought of a Discord bot that would allow me
 
 ## So, how?
 
-I obviously started by looking at GitHub if anyone had already reverse engineered the API, and, as it turns out, just like on SkyCards, there wasn't. Unloike SkyCards, however, Volanta is not a mobile app (There is one, but it's only for Volanta Premium users), but a web (and desktop) app. This means that I could use the Firefox DevTools (and my trusty Network tab) to reverse engineer the API.
+I obviously started by looking at GitHub if anyone had already reverse engineered the API, and, as it turns out, just like on SkyCards, there wasn't. Unlike SkyCards, however, Volanta is not a mobile app (There is one, but it's only for Volanta Premium users), but a web (and desktop) app. This means that I could use the Firefox DevTools (and my trusty Network tab) to reverse engineer the API.
 
 ## The API
 
@@ -61,7 +58,3 @@ It currently has only 2 commands:
 All of these also use some pretty embeds to make everything look nice.
 
 You can try the bot [here](https://discord.com/oauth2/authorize?client_id=1400808659885228104&integration_type=1&scope=applications.commands) as a User App. I am probably going to open source it when it's more polished.
-
-## Conclusion
-
-This was a fun little project, and I learned a lot about reverse engineering APIs. I'm pretty sure I'll be doing this again in the future, so I hope to write about it here.
